@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vansar Foundation — To Educate Every Child</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ DESIGN SYSTEM ============ */
+:root{
+  --primary:#1F6F54;
+  --primary-dark:#134430;
+  --primary-light:#E7F3EE;
+  --secondary:#1B4B66;
+  --secondary-light:#E9F1F5;
+  --accent:#E2A23D;
+  --accent-dark:#B87F27;
+  --bg:#FAF9F6;
+  --surface:#FFFFFF;
+  --text-primary:#182420;
+  --text-secondary:#5C6B65;
+  --border:#E1E6E2;
+  --success:#2E7D5B;
+  --error:#C0392B;
+
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px;
+  --sp-6:32px; --sp-7:48px; --sp-8:64px; --sp-9:96px; --sp-10:128px;
+
+  --radius-sm:8px; --radius-md:14px; --radius-lg:20px;
+  --shadow-sm:0 1px 3px rgba(20,40,32,0.06);
+  --shadow-md:0 8px 24px rgba(20,40,32,0.08);
+  --font-display:'Sora',sans-serif;
+  --font-body:'Inter',sans-serif;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  color:var(--text-primary);
+  background:var(--bg);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%; display:block;}
+a{color:inherit; text-decoration:none;}
+ul{list-style:none;}
+button{font-family:inherit; cursor:pointer;}
+input, textarea{font-family:inherit;}
+
+/* Typography scale */
+.display{font-family:var(--font-display); font-weight:800; font-size:clamp(2.4rem,4.5vw,3.6rem); line-height:1.08; letter-spacing:-0.02em;}
+.h1{font-family:var(--font-display); font-weight:700; font-size:clamp(2rem,3.2vw,2.6rem); line-height:1.15; letter-spacing:-0.01em;}
+.h2{font-family:var(--font-display); font-weight:700; font-size:clamp(1.6rem,2.4vw,2rem); line-height:1.2;}
+.h3{font-family:var(--font-display); font-weight:600; font-size:1.3rem; line-height:1.3;}
+.h4{font-family:var(--font-display); font-weight:600; font-size:1.05rem; line-height:1.35;}
+.body-lg{font-size:1.15rem; color:var(--text-secondary); line-height:1.6;}
+.body{font-size:1rem; color:var(--text-secondary); line-height:1.65;}
+.body-sm{font-size:0.9rem; color:var(--text-secondary);}
+.caption{font-size:0.78rem; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.08em; font-weight:600;}
+.eyebrow{font-family:var(--font-body); font-size:0.78rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--primary);}
+
+/* Layout */
+.wrap{max-width:1200px; margin:0 auto; padding:0 24px;}
+.section{padding:var(--sp-9) 0;}
+@media(max-width:768px){ .section{padding:var(--sp-7) 0;} }
+
+/* ============ NAV ============ */
+.nav{position:sticky; top:0; z-index:100; background:rgba(250,249,246,0.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--border);}
+.nav-inner{max-width:1200px; margin:0 auto; padding:0 24px; height:76px; display:flex; align-items:center; justify-content:space-between;}
+.logo{display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-weight:800; font-size:1.15rem; color:var(--primary-dark);}
+.logo-mark{width:34px; height:34px; border-radius:9px; background:var(--primary); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.logo-mark svg{width:19px; height:19px;}
+.nav-links{display:flex; align-items:center; gap:var(--sp-6); list-style:none;}
+.nav-links a{font-size:0.95rem; font-weight:500; color:var(--text-primary); padding:8px 2px; position:relative; cursor:pointer;}
+.nav-links a::after{content:''; position:absolute; left:0; right:0; bottom:-4px; height:2px; background:var(--primary); transform:scaleX(0); transition:transform .2s ease;}
+.nav-links a.active::after, .nav-links a:hover::after{transform:scaleX(1);}
+.nav-links a.active{color:var(--primary-dark); font-weight:600;}
+.nav-right{display:flex; align-items:center; gap:var(--sp-4);}
+.hamburger{display:none; flex-direction:column; gap:5px; background:none; border:none; padding:8px;}
+.hamburger span{width:22px; height:2px; background:var(--text-primary); border-radius:2px;}
+.mobile-menu{display:none; position:fixed; inset:76px 0 0 0; background:var(--surface); z-index:99; padding:var(--sp-6) 24px; flex-direction:column; gap:var(--sp-5);}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{font-size:1.1rem; font-weight:600; padding:10px 0; border-bottom:1px solid var(--border);}
+
+/* ============ BUTTONS ============ */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; font-weight:600; font-size:0.95rem; padding:13px 26px; border-radius:10px; border:1.5px solid transparent; transition:all .15s ease; white-space:nowrap;}
+.btn:focus-visible{outline:3px solid var(--secondary); outline-offset:2px;}
+.btn-donate{background:var(--accent); color:#241804;}
+.btn-donate:hover{background:var(--accent-dark); transform:translateY(-1px);}
+.btn-donate:active{transform:translateY(0);}
+.btn-primary{background:var(--primary); color:#fff;}
+.btn-primary:hover{background:var(--primary-dark);}
+.btn-secondary{background:transparent; border-color:var(--primary); color:var(--primary-dark);}
+.btn-secondary:hover{background:var(--primary-light);}
+.btn-ghost{background:transparent; color:var(--text-primary); border-color:var(--border);}
+.btn-ghost:hover{background:var(--surface); border-color:var(--text-secondary);}
+.btn:disabled{opacity:0.45; cursor:not-allowed; transform:none !important;}
+.btn-block{width:100%;}
+.btn-sm{padding:9px 18px; font-size:0.85rem;}
+
+/* ============ HERO ============ */
+.hero{padding:var(--sp-8) 0 var(--sp-9); overflow:hidden;}
+.hero-grid{display:grid; grid-template-columns:1.05fr 0.95fr; gap:var(--sp-8); align-items:center;}
+.hero-copy .eyebrow{margin-bottom:var(--sp-4); display:inline-block;}
+.hero-copy .display{margin-bottom:var(--sp-4); color:var(--text-primary);}
+.hero-copy .body-lg{max-width:520px; margin-bottom:var(--sp-6);}
+.hero-ctas{display:flex; gap:var(--sp-4); flex-wrap:wrap;}
+.hero-visual{position:relative;}
+.hero-art{position:relative; border-radius:24px; overflow:hidden; background:linear-gradient(160deg,var(--primary-light) 0%, var(--secondary-light) 100%); aspect-ratio:1/1; display:flex; align-items:center; justify-content:center;}
+.hero-chip{position:absolute; background:var(--surface); border-radius:14px; box-shadow:var(--shadow-md); padding:14px 18px; display:flex; align-items:center; gap:10px; border:1px solid var(--border);}
+.hero-chip .num{font-family:var(--font-display); font-weight:800; font-size:1.15rem; color:var(--primary-dark); line-height:1;}
+.hero-chip .lbl{font-size:0.72rem; color:var(--text-secondary); margin-top:2px;}
+.chip-1{top:8%; left:-6%;}
+.chip-2{bottom:9%; right:-6%;}
+@media(max-width:640px){ .chip-1,.chip-2{position:static; margin-top:12px; display:inline-flex;} }
+
+/* ============ STAT CARDS ============ */
+.stats-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:var(--sp-5); margin-top:var(--sp-7);}
+.stat-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-md); padding:var(--sp-6) var(--sp-5); box-shadow:var(--shadow-sm); transition:transform .15s ease, box-shadow .15s ease;}
+.stat-card:hover{transform:translateY(-3px); box-shadow:var(--shadow-md);}
+.stat-icon{width:44px; height:44px; border-radius:11px; background:var(--primary-light); display:flex; align-items:center; justify-content:center; margin-bottom:var(--sp-4);}
+.stat-icon svg{width:22px; height:22px; stroke:var(--primary-dark);}
+.stat-num{font-family:var(--font-display); font-weight:800; font-size:2rem; color:var(--text-primary); line-height:1;}
+.stat-lbl{margin-top:6px; font-size:0.88rem; color:var(--text-secondary); font-weight:500;}
+
+/* ============ SECTION HEADER ============ */
+.section-head{max-width:640px; margin-bottom:var(--sp-7);}
+.section-head.center{margin-left:auto; margin-right:auto; text-align:center;}
+.section-head .eyebrow{display:block; margin-bottom:10px;}
+.section-head .h2{margin-bottom:12px;}
+
+/* ============ JOURNEY PATH (signature element) ============ */
+.journey{position:relative; padding:var(--sp-6) 0 var(--sp-8);}
+.journey-track{position:relative; display:flex; justify-content:space-between; max-width:980px; margin:0 auto;}
+.journey-line{position:absolute; top:23px; left:6%; right:6%; height:2px; background:repeating-linear-gradient(90deg, var(--border) 0 8px, transparent 8px 14px); z-index:0;}
+.journey-step{position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; gap:10px; flex:1;}
+.journey-dot{width:46px; height:46px; border-radius:50%; background:var(--surface); border:2px solid var(--primary); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:700; color:var(--primary-dark);}
+.journey-label{font-size:0.82rem; font-weight:600; text-align:center; color:var(--text-primary);}
+@media(max-width:768px){ .journey-track{flex-direction:column; gap:var(--sp-5); align-items:flex-start;} .journey-line{display:none;} .journey-step{flex-direction:row;} }
+
+/* ============ FEATURE / CAMPAIGN CARDS ============ */
+.grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--sp-5);}
+.grid-2{display:grid; grid-template-columns:repeat(2,1fr); gap:var(--sp-5);}
+.feature-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-md); padding:var(--sp-6); box-shadow:var(--shadow-sm); transition:transform .15s ease, box-shadow .15s ease; display:flex; flex-direction:column; height:100%;}
+.feature-card:hover{transform:translateY(-3px); box-shadow:var(--shadow-md);}
+.feature-icon{width:48px; height:48px; border-radius:12px; display:flex; align-items:center; justify-content:center; margin-bottom:var(--sp-4);}
+.feature-icon svg{width:24px; height:24px;}
+.feature-card p.body{margin:8px 0 var(--sp-4); flex-grow:1;}
+
+.campaign-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-md); overflow:hidden; box-shadow:var(--shadow-sm); transition:transform .15s ease, box-shadow .15s ease; display:flex; flex-direction:column;}
+.campaign-card:hover{transform:translateY(-3px); box-shadow:var(--shadow-md);}
+.campaign-img{aspect-ratio:16/10; position:relative;}
+.campaign-body{padding:var(--sp-5); display:flex; flex-direction:column; gap:8px; flex-grow:1;}
+.campaign-cat{font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--secondary);}
+.campaign-body p.body-sm{flex-grow:1;}
+.campaign-featured{display:grid; grid-template-columns:1.1fr 1fr; gap:0; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-sm); margin-bottom:var(--sp-7);}
+.campaign-featured .campaign-img{aspect-ratio:auto; height:100%; min-height:320px;}
+.campaign-featured .campaign-body{padding:var(--sp-7);}
+
+/* illustration blocks (abstract SVG-art placeholders instead of stock photos) */
+.art-block{width:100%; height:100%; display:flex; align-items:center; justify-content:center;}
+
+/* ============ DONATE ============ */
+.donate-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); box-shadow:var(--shadow-md); max-width:640px; margin:0 auto; overflow:hidden;}
+.donate-steps{display:flex; border-bottom:1px solid var(--border);}
+.donate-steps .step{flex:1; text-align:center; padding:16px 8px; font-size:0.8rem; font-weight:600; color:var(--text-secondary); border-bottom:3px solid transparent;}
+.donate-steps .step.active{color:var(--primary-dark); border-bottom-color:var(--primary);}
+.donate-steps .step.done{color:var(--primary);}
+.donate-body{padding:var(--sp-7);}
+.amount-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin:var(--sp-5) 0;}
+.amount-btn{border:1.5px solid var(--border); background:var(--surface); border-radius:12px; padding:18px; font-family:var(--font-display); font-weight:700; font-size:1.15rem; color:var(--text-primary); transition:all .15s ease;}
+.amount-btn:hover{border-color:var(--primary);}
+.amount-btn.selected{border-color:var(--primary); background:var(--primary-light); color:var(--primary-dark);}
+.custom-amount{display:flex; align-items:center; border:1.5px solid var(--border); border-radius:12px; padding:0 16px; margin-bottom:var(--sp-5);}
+.custom-amount span{font-weight:700; color:var(--text-secondary); margin-right:6px;}
+.custom-amount input{border:none; outline:none; padding:16px 0; width:100%; font-size:1.05rem; background:transparent;}
+.custom-amount:focus-within{border-color:var(--primary);}
+.impact-msg{background:var(--primary-light); border-radius:12px; padding:14px 16px; font-size:0.88rem; color:var(--primary-dark); margin-bottom:var(--sp-6); display:flex; gap:10px; align-items:flex-start;}
+
+/* ============ FORMS ============ */
+.field{margin-bottom:var(--sp-5);}
+.field label{display:block; font-size:0.85rem; font-weight:600; margin-bottom:7px; color:var(--text-primary);}
+.field input, .field textarea{width:100%; border:1.5px solid var(--border); border-radius:10px; padding:13px 15px; font-size:0.95rem; color:var(--text-primary); background:var(--surface); transition:border-color .15s ease, box-shadow .15s ease;}
+.field input:focus, .field textarea:focus{outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(31,111,84,0.12);}
+.field textarea{resize:vertical; min-height:110px;}
+.field.error input, .field.error textarea{border-color:var(--error);}
+.field.success input{border-color:var(--success);}
+.field-hint{font-size:0.78rem; margin-top:6px; color:var(--text-secondary);}
+.field.error .field-hint{color:var(--error); font-weight:500;}
+.field.success .field-hint{color:var(--success); font-weight:500;}
+.success-box{text-align:center; padding:var(--sp-6) 0;}
+.success-icon{width:64px; height:64px; border-radius:50%; background:var(--primary-light); display:flex; align-items:center; justify-content:center; margin:0 auto var(--sp-4);}
+.success-icon svg{width:30px; height:30px; stroke:var(--primary);}
+
+/* ============ VALUES / TESTIMONIAL ============ */
+.values-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--sp-5);}
+.value-card{padding:var(--sp-5); border-radius:var(--radius-md); background:var(--surface); border:1px solid var(--border);}
+.value-card .h4{margin-bottom:6px;}
+
+.story-card{display:grid; grid-template-columns:0.85fr 1.15fr; gap:var(--sp-7); align-items:center; background:var(--primary-dark); border-radius:var(--radius-lg); overflow:hidden; color:#fff;}
+.story-card .story-copy{padding:var(--sp-8) var(--sp-7) var(--sp-8) 0;}
+.story-card .story-img{height:100%; min-height:320px;}
+.story-card .eyebrow{color:#B9E0CD;}
+.story-card .h2{color:#fff;}
+.story-card .body-lg{color:#D6E7DE;}
+
+/* ============ CTA BANDS ============ */
+.cta-band{border-radius:var(--radius-lg); padding:var(--sp-7); display:flex; align-items:center; justify-content:space-between; gap:var(--sp-6); flex-wrap:wrap;}
+.cta-band.green{background:var(--primary-light);}
+.cta-band.blue{background:var(--secondary-light);}
+
+/* ============ CONTACT ============ */
+.contact-grid{display:grid; grid-template-columns:0.85fr 1.15fr; gap:var(--sp-7);}
+.contact-info-card{display:flex; gap:14px; align-items:flex-start; padding:var(--sp-5) 0; border-bottom:1px solid var(--border);}
+.contact-info-card:last-child{border-bottom:none;}
+.contact-icon{width:42px; height:42px; border-radius:10px; background:var(--secondary-light); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.contact-icon svg{width:20px; height:20px; stroke:var(--secondary);}
+
+/* ============ FOOTER ============ */
+footer{background:var(--primary-dark); color:#EAF3EE; padding:var(--sp-8) 0 var(--sp-5);}
+.footer-grid{display:grid; grid-template-columns:1.4fr 0.8fr 1fr 1fr; gap:var(--sp-7); margin-bottom:var(--sp-7);}
+footer .logo{color:#fff;}
+footer .body-sm{color:#B7CFC5;}
+.footer-col h4{font-size:0.85rem; font-weight:700; margin-bottom:14px; color:#fff; text-transform:uppercase; letter-spacing:0.05em;}
+.footer-col a, .footer-col li{font-size:0.9rem; color:#C4D9CE; margin-bottom:10px; display:block;}
+.footer-col a:hover{color:#fff;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.14); padding-top:var(--sp-5); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; font-size:0.82rem; color:#9FBBAE;}
+.footer-bottom a{color:#9FBBAE;}
+.footer-bottom a:hover{color:#fff;}
+
+/* ============ PAGE VISIBILITY ============ */
+.page{display:none;}
+.page.active{display:block;}
+
+/* ============ MISC ============ */
+.page-hero{padding:var(--sp-8) 0 var(--sp-7); text-align:left;}
+.page-hero .eyebrow{margin-bottom:12px; display:block;}
+.divider-space{height:var(--sp-3);}
+.upcoming-strip{display:flex; gap:var(--sp-4); overflow-x:auto; padding-bottom:8px;}
+.upcoming-pill{flex-shrink:0; background:var(--surface); border:1px solid var(--border); border-radius:999px; padding:10px 18px; font-size:0.85rem; font-weight:600; color:var(--primary-dark);}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:900px){
+  .hero-grid, .grid-3, .grid-2, .stats-grid, .values-grid, .contact-grid, .campaign-featured, .story-card, .footer-grid{grid-template-columns:1fr;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .hero-visual{order:-1;}
+  .story-card .story-copy{padding:var(--sp-6);}
+  .story-card .story-img{min-height:220px;}
+  .footer-grid{grid-template-columns:repeat(2,1fr); gap:var(--sp-6);}
+}
+@media(max-width:768px){
+  .nav-links, .nav-right .btn-secondary{display:none;}
+  .hamburger{display:flex;}
+  .stats-grid{grid-template-columns:1fr 1fr; gap:var(--sp-3);}
+  .amount-grid{grid-template-columns:1fr 1fr;}
+  .donate-body{padding:var(--sp-5);}
+  .footer-grid{grid-template-columns:1fr;}
+}
+@media(max-width:480px){
+  .stats-grid{grid-template-columns:1fr 1fr;}
+  .btn{width:100%;}
+  .hero-ctas{flex-direction:column;}
+  .hero-ctas .btn{width:100%;}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="logo" onclick="goPage('home')" style="cursor:pointer;">
+      <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+      Vansar Foundation
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a onclick="goPage('home')" data-page="home" class="active">Home</a></li>
+      <li><a onclick="goPage('about')" data-page="about">About Us</a></li>
+      <li><a onclick="goPage('campaigns')" data-page="campaigns">Campaigns &amp; Events</a></li>
+      <li><a onclick="goPage('contact')" data-page="contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="btn btn-donate btn-sm" onclick="goPage('donate')">Donate Now</button>
+      <button class="hamburger" onclick="toggleMobileMenu()" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a onclick="goPage('home')">Home</a>
+    <a onclick="goPage('about')">About Us</a>
+    <a onclick="goPage('campaigns')">Campaigns &amp; Events</a>
+    <a onclick="goPage('contact')">Contact</a>
+    <button class="btn btn-donate btn-block" onclick="goPage('donate')" style="margin-top:10px;">Donate Now</button>
+  </div>
+</nav>
+
+<!-- ================= HOME PAGE ================= -->
+<main class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">To Educate Every Child</span>
+        <h1 class="display">Empowering Every Child Through Education</h1>
+        <p class="body-lg">Vansar Foundation works alongside families, volunteers, and local communities to give children access to quality education, learning resources, and the confidence to build a better future.</p>
+        <div class="hero-ctas">
+          <button class="btn btn-donate" onclick="goPage('donate')">Donate Now</button>
+          <button class="btn btn-secondary" onclick="goPage('campaigns')">Explore Campaigns</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-art">
+          <div class="art-block">
+            <svg width="88%" viewBox="0 0 360 360" fill="none">
+              <circle cx="180" cy="180" r="150" fill="#FFFFFF" opacity="0.5"/>
+              <circle cx="180" cy="180" r="110" fill="#FFFFFF" opacity="0.6"/>
+              <!-- open book -->
+              <path d="M90 230 C130 210 160 210 180 222 C200 210 230 210 270 230 L270 250 C230 232 200 232 180 244 C160 232 130 232 90 250 Z" fill="#1F6F54"/>
+              <path d="M180 222 L180 244" stroke="#134430" stroke-width="2"/>
+              <!-- sprout -->
+              <path d="M180 222 C178 190 190 170 210 158" stroke="#2E7D5B" stroke-width="4" stroke-linecap="round" fill="none"/>
+              <path d="M180 222 C168 200 168 180 156 166" stroke="#2E7D5B" stroke-width="4" stroke-linecap="round" fill="none"/>
+              <circle cx="210" cy="150" r="14" fill="#E2A23D"/>
+              <circle cx="156" cy="158" r="10" fill="#E7F3EE" stroke="#2E7D5B" stroke-width="3"/>
+              <!-- two figures (mentor + child) -->
+              <circle cx="110" cy="150" r="16" fill="#1B4B66"/>
+              <path d="M88 200 C88 178 96 168 110 168 C124 168 132 178 132 200" fill="#1B4B66"/>
+              <circle cx="250" cy="165" r="12" fill="#E2A23D"/>
+              <path d="M232 202 C232 184 239 176 250 176 C261 176 268 184 268 202" fill="#E2A23D"/>
+              <!-- dots -->
+              <circle cx="60" cy="90" r="4" fill="#1F6F54" opacity="0.5"/>
+              <circle cx="300" cy="80" r="4" fill="#1B4B66" opacity="0.5"/>
+              <circle cx="300" cy="270" r="4" fill="#E2A23D" opacity="0.6"/>
+            </svg>
+          </div>
+        </div>
+        <div class="hero-chip chip-1">
+          <div>
+            <div class="num">1,000+</div>
+            <div class="lbl">Children Reached</div>
+          </div>
+        </div>
+        <div class="hero-chip chip-2">
+          <div>
+            <div class="num">25+</div>
+            <div class="lbl">Education Initiatives</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE 1: IMPACT SHOWCASE -->
+  <section class="section" id="impact">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Feature — Impact Showcase</span>
+        <h2 class="h2">Real results, built with communities</h2>
+        <p class="body">Every number below represents a child who gained access to learning, a volunteer who gave their time, and a community that chose to invest in its future. Transparency in our results is how we earn your trust.</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <div class="stat-num">1,000+</div>
+          <div class="stat-lbl">Children Reached</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21l7.78-7.55 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+          <div class="stat-num">50+</div>
+          <div class="stat-lbl">Volunteers</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14"/><path d="M4 19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></div>
+          <div class="stat-num">25+</div>
+          <div class="stat-lbl">Education Initiatives</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></div>
+          <div class="stat-num">10+</div>
+          <div class="stat-lbl">Communities Supported</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNEY SIGNATURE STRIP -->
+  <section class="journey">
+    <div class="wrap">
+      <div class="section-head center" style="margin-bottom:var(--sp-6);">
+        <span class="eyebrow">How This Website Works</span>
+        <h2 class="h2">Understand → Explore → Contribute → Participate → Connect</h2>
+      </div>
+      <div class="journey-track">
+        <div class="journey-line"></div>
+        <div class="journey-step"><div class="journey-dot">1</div><div class="journey-label">Impact</div></div>
+        <div class="journey-step"><div class="journey-dot">2</div><div class="journey-label">Campaigns</div></div>
+        <div class="journey-step"><div class="journey-dot">3</div><div class="journey-label">Donate</div></div>
+        <div class="journey-step"><div class="journey-dot">4</div><div class="journey-label">Volunteer</div></div>
+        <div class="journey-step"><div class="journey-dot">5</div><div class="journey-label">Contact</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE 2: CAMPAIGNS -->
+  <section class="section" id="campaigns-preview" style="background:var(--surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Feature — Campaigns &amp; Events</span>
+        <h2 class="h2">What we're working on right now</h2>
+        <p class="body">Active initiatives that bring learning materials, technology, and mentorship directly to children who need them most.</p>
+      </div>
+      <div class="grid-3" id="campaignGridHome"></div>
+      <div style="text-align:center; margin-top:var(--sp-6);">
+        <button class="btn btn-secondary" onclick="goPage('campaigns')">View All Campaigns</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE 3: DONATE CTA -->
+  <section class="section">
+    <div class="wrap">
+      <div class="cta-band green">
+        <div style="max-width:520px;">
+          <span class="eyebrow">Feature — Donation</span>
+          <h2 class="h2" style="margin-top:8px;">Your gift funds real classrooms and real futures</h2>
+          <p class="body">A one-time donation helps provide books, learning kits, and trained volunteer educators to children across underserved communities.</p>
+        </div>
+        <button class="btn btn-donate" onclick="goPage('donate')">Donate Now</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE 4: VOLUNTEER CTA + FORM -->
+  <section class="section" id="volunteer" style="background:var(--surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+    <div class="wrap">
+      <div class="hero-grid" style="align-items:flex-start;">
+        <div>
+          <span class="eyebrow">Feature — Volunteer Registration</span>
+          <h2 class="h2" style="margin:8px 0 12px;">Give your time. Change a child's story.</h2>
+          <p class="body" style="max-width:480px; margin-bottom:var(--sp-5);">Our volunteers teach, mentor, and support community learning programs. Whether you have an hour a week or a season to give, your skills can help a child learn to read, write, and dream bigger.</p>
+          <div class="value-card" style="max-width:420px;">
+            <div class="h4">Where volunteers help</div>
+            <p class="body-sm">Reading circles, digital literacy sessions, classroom support, and community learning drives.</p>
+          </div>
+        </div>
+        <div class="donate-card" style="max-width:460px;">
+          <div class="donate-body" id="volunteerFormWrap">
+            <h3 class="h3" style="margin-bottom:6px;">Volunteer Sign-Up</h3>
+            <p class="body-sm" style="margin-bottom:var(--sp-5);">Join a community committed to educating every child.</p>
+            <form id="volunteerForm" novalidate>
+              <div class="field" id="volNameField">
+                <label for="volName">Full Name</label>
+                <input type="text" id="volName" placeholder="e.g. Ananya Sharma" autocomplete="name">
+                <div class="field-hint" id="volNameHint">Enter your full name.</div>
+              </div>
+              <div class="field" id="volEmailField">
+                <label for="volEmail">Email Address</label>
+                <input type="email" id="volEmail" placeholder="you@example.com" autocomplete="email">
+                <div class="field-hint" id="volEmailHint">We'll use this to get in touch about opportunities.</div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Join Us</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION & LITERACY IMPACT -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow">Our Focus</span>
+        <h2 class="h2">Education &amp; Literacy — the foundation of everything we do</h2>
+        <p class="body">Access to quality education breaks cycles of poverty, builds confidence, and opens doors that stay open for generations. It's why every Vansar program is designed around one outcome: a child who can read, learn, and grow.</p>
+      </div>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="h4">Education</div>
+          <p class="body-sm">Reliable access to classrooms, books, and trained educators.</p>
+        </div>
+        <div class="value-card">
+          <div class="h4">Equality</div>
+          <p class="body-sm">Equal opportunity to learn, regardless of background or income.</p>
+        </div>
+        <div class="value-card">
+          <div class="h4">Compassion</div>
+          <p class="body-sm">Every program is designed with empathy for the families we serve.</p>
+        </div>
+        <div class="value-card">
+          <div class="h4">Empowerment</div>
+          <p class="body-sm">Building confidence and skills children carry for life.</p>
+        </div>
+        <div class="value-card">
+          <div class="h4">Transparency</div>
+          <p class="body-sm">Open reporting on how every contribution creates impact.</p>
+        </div>
+        <div class="value-card">
+          <div class="h4">Community</div>
+          <p class="body-sm">Local families and volunteers at the center of every initiative.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUCCESS STORY -->
+  <section class="section">
+    <div class="wrap">
+      <div class="story-card">
+        <div class="story-img">
+          <svg width="100%" height="100%" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="400" fill="#134430"/>
+            <circle cx="200" cy="160" r="150" fill="#1F6F54" opacity="0.5"/>
+            <path d="M120 300 C150 260 170 250 200 250 C230 250 250 260 280 300" stroke="#E2A23D" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="200" cy="190" r="30" fill="#E7F3EE"/>
+            <rect x="150" y="230" width="100" height="14" rx="7" fill="#B9E0CD"/>
+            <rect x="165" y="252" width="70" height="10" rx="5" fill="#B9E0CD" opacity="0.7"/>
+          </svg>
+        </div>
+        <div class="story-copy">
+          <span class="eyebrow">Featured Success Story</span>
+          <h2 class="h2">Meera's Story</h2>
+          <p class="body-lg">Meera joined a community learning circle in Gwalior unable to read a full sentence. Eighteen months later, with the support of a trained volunteer and a small library of donated books, she reads confidently and now helps younger children in her neighborhood practice their letters. Her story is one of hundreds made possible by Vansar supporters.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE 5: CONTACT PREVIEW -->
+  <section class="section" style="background:var(--surface); border-top:1px solid var(--border);">
+    <div class="wrap">
+      <div class="cta-band blue">
+        <div style="max-width:520px;">
+          <span class="eyebrow">Feature — Contact &amp; Support</span>
+          <h2 class="h2" style="margin-top:8px;">Have a question or want to partner with us?</h2>
+          <p class="body">Reach out — whether you're a parent, educator, donor, or community organization, we're here to help.</p>
+        </div>
+        <button class="btn btn-primary" onclick="goPage('contact')">Contact Us</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= ABOUT PAGE ================= -->
+<main class="page" id="page-about">
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">About Vansar Foundation</span>
+      <h1 class="h1">Building futures, one classroom at a time</h1>
+      <p class="body-lg" style="max-width:640px; margin-top:12px;">We are a community-driven education foundation dedicated to giving every child the tools, support, and opportunity to learn.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Who We Are</span>
+        <h2 class="h2" style="margin:10px 0 16px;">A foundation rooted in community and education</h2>
+        <p class="body">Vansar Foundation partners with local families, schools, and volunteers to close gaps in access to education. We believe lasting change happens when communities lead, and our role is to provide the resources — books, learning kits, digital tools, and trained volunteers — that make consistent learning possible.</p>
+        <p class="body" style="margin-top:14px;">From neighborhood reading circles to digital learning labs, every program we run is built with one purpose: helping children discover the confidence that comes from being able to learn, understand, and grow.</p>
+      </div>
+      <div class="hero-art" style="aspect-ratio:4/3;">
+        <div class="art-block">
+          <svg width="80%" viewBox="0 0 320 260" fill="none">
+            <rect x="10" y="10" width="300" height="240" rx="16" fill="#FFFFFF" opacity="0.55"/>
+            <circle cx="110" cy="120" r="40" fill="#1B4B66"/>
+            <circle cx="210" cy="100" r="30" fill="#E2A23D"/>
+            <rect x="60" y="170" width="200" height="16" rx="8" fill="#1F6F54"/>
+            <rect x="80" y="196" width="140" height="10" rx="5" fill="#2E7D5B" opacity="0.6"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+    <div class="wrap grid-2">
+      <div class="feature-card">
+        <div class="feature-icon" style="background:var(--primary-light);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#134430" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <div class="h3">Mission</div>
+        <p class="body" style="margin-top:8px;">To educate every child.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:var(--secondary-light);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1B4B66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/></svg>
+        </div>
+        <div class="h3">Vision</div>
+        <p class="body" style="margin-top:8px;">A world where every child has access to quality education, equal opportunities, and the confidence to build a better future.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow">Core Values</span>
+        <h2 class="h2">What guides our work</h2>
+      </div>
+      <div class="values-grid">
+        <div class="value-card"><div class="h4">Education</div><p class="body-sm">Every child deserves consistent access to quality learning.</p></div>
+        <div class="value-card"><div class="h4">Equality</div><p class="body-sm">Opportunity should never depend on circumstance.</p></div>
+        <div class="value-card"><div class="h4">Compassion</div><p class="body-sm">We design programs around real human needs.</p></div>
+        <div class="value-card"><div class="h4">Empowerment</div><p class="body-sm">We build skills and confidence that last a lifetime.</p></div>
+        <div class="value-card"><div class="h4">Transparency</div><p class="body-sm">Open, honest reporting on how support is used.</p></div>
+        <div class="value-card"><div class="h4">Community</div><p class="body-sm">Local voices lead every program we run.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--surface); border-top:1px solid var(--border);">
+    <div class="wrap hero-grid">
+      <div class="hero-art" style="aspect-ratio:4/3;">
+        <div class="art-block">
+          <svg width="80%" viewBox="0 0 320 260" fill="none">
+            <rect x="10" y="10" width="300" height="240" rx="16" fill="#FFFFFF" opacity="0.55"/>
+            <path d="M60 200 L110 120 L160 180 L200 100 L260 200 Z" fill="#1F6F54" opacity="0.85"/>
+            <circle cx="230" cy="70" r="24" fill="#E2A23D"/>
+          </svg>
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow">Our Focus</span>
+        <h2 class="h2" style="margin:10px 0 16px;">Education &amp; Literacy</h2>
+        <p class="body">We focus on education because it is the single most powerful lever for lasting change. A child who learns to read gains independence. A community with access to education builds its own path forward — economically, socially, and generationally. Every campaign, donation, and volunteer hour at Vansar is directed toward this one outcome: helping children learn, grow, and thrive.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= CAMPAIGNS PAGE ================= -->
+<main class="page" id="page-campaigns">
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Campaigns &amp; Events</span>
+      <h1 class="h1">Active initiatives making education possible</h1>
+      <p class="body-lg" style="max-width:640px; margin-top:12px;">Every campaign below is a direct, practical way to bring learning resources and support to children in our communities.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="wrap">
+      <div class="campaign-featured" id="featuredCampaignWrap"></div>
+      <div class="grid-3" id="campaignGridFull"></div>
+
+      <div style="margin-top:var(--sp-7);">
+        <h3 class="h4" style="margin-bottom:14px; text-transform:uppercase; letter-spacing:0.05em; font-size:0.85rem; color:var(--text-secondary);">Currently Running</h3>
+        <div class="upcoming-strip">
+          <span class="upcoming-pill">Back to School Initiative</span>
+          <span class="upcoming-pill">Digital Learning for Every Child</span>
+          <span class="upcoming-pill">Education Kit Drive</span>
+          <span class="upcoming-pill">Community Learning Program</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= DONATE PAGE ================= -->
+<main class="page" id="page-donate">
+  <section class="page-hero" style="text-align:center;">
+    <div class="wrap">
+      <span class="eyebrow">Donate</span>
+      <h1 class="h1">Support a child's education today</h1>
+      <p class="body-lg" style="max-width:560px; margin:12px auto 0;">A simple, secure way to fund books, learning kits, and volunteer-led programs.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="wrap">
+      <div class="donate-card">
+        <div class="donate-steps">
+          <div class="step active" id="ds-1">1. Amount</div>
+          <div class="step" id="ds-2">2. Your Details</div>
+          <div class="step" id="ds-3">3. Payment</div>
+          <div class="step" id="ds-4">4. Confirmation</div>
+        </div>
+        <div class="donate-body">
+
+          <!-- STEP 1 -->
+          <div id="donate-step-1">
+            <h3 class="h3">One-Time Donation</h3>
+            <p class="body-sm" style="margin-top:6px;">Choose an amount that works for you.</p>
+            <div class="amount-grid">
+              <button class="amount-btn" onclick="selectAmount(this,100)">₹100</button>
+              <button class="amount-btn" onclick="selectAmount(this,500)">₹500</button>
+              <button class="amount-btn" onclick="selectAmount(this,1000)">₹1,000</button>
+              <button class="amount-btn" onclick="selectAmount(this,2500)">₹2,500</button>
+            </div>
+            <div class="custom-amount">
+              <span>₹</span>
+              <input type="number" id="customAmount" placeholder="Custom amount" min="1" oninput="selectCustom(this.value)">
+            </div>
+            <div class="impact-msg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#134430" stroke-width="2" style="flex-shrink:0; margin-top:2px;"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21l7.78-7.55 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              <span>₹500 can provide a full learning kit for one child for a school term.</span>
+            </div>
+            <button class="btn btn-donate btn-block" id="donateContinue1" onclick="goDonateStep(2)" disabled>Continue</button>
+          </div>
+
+          <!-- STEP 2 -->
+          <div id="donate-step-2" style="display:none;">
+            <h3 class="h3" style="margin-bottom:16px;">Your Details</h3>
+            <div class="field"><label for="dName">Full Name</label><input type="text" id="dName" placeholder="Your full name"></div>
+            <div class="field"><label for="dEmail">Email Address</label><input type="email" id="dEmail" placeholder="you@example.com"></div>
+            <div style="display:flex; gap:12px;">
+              <button class="btn btn-ghost" onclick="goDonateStep(1)">Back</button>
+              <button class="btn btn-donate btn-block" onclick="goDonateStep(3)">Continue</button>
+            </div>
+          </div>
+
+          <!-- STEP 3 -->
+          <div id="donate-step-3" style="display:none;">
+            <h3 class="h3" style="margin-bottom:16px;">Payment</h3>
+            <div class="field"><label for="dCard">Card Number</label><input type="text" id="dCard" placeholder="4242 4242 4242 4242"></div>
+            <div style="display:flex; gap:12px;">
+              <div class="field" style="flex:1;"><label for="dExp">Expiry</label><input type="text" id="dExp" placeholder="MM/YY"></div>
+              <div class="field" style="flex:1;"><label for="dCvc">CVC</label><input type="text" id="dCvc" placeholder="123"></div>
+            </div>
+            <div class="impact-msg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#134430" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Your payment is processed securely. We never store card details.</span></div>
+            <div style="display:flex; gap:12px;">
+              <button class="btn btn-ghost" onclick="goDonateStep(2)">Back</button>
+              <button class="btn btn-donate btn-block" onclick="goDonateStep(4)">Donate <span id="donateAmountLabel"></span></button>
+            </div>
+          </div>
+
+          <!-- STEP 4 -->
+          <div id="donate-step-4" style="display:none;">
+            <div class="success-box">
+              <div class="success-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+              <h3 class="h3">Thank You for Supporting Education.</h3>
+              <p class="body" style="margin-top:8px;">Your donation of <strong id="finalAmountLabel"></strong> will help provide learning resources to children who need them most. A confirmation has been sent to your email.</p>
+              <button class="btn btn-primary" style="margin-top:var(--sp-5);" onclick="goPage('home')">Return to Home</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= CONTACT PAGE ================= -->
+<main class="page" id="page-contact">
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Contact &amp; Support</span>
+      <h1 class="h1">We'd love to hear from you</h1>
+      <p class="body-lg" style="max-width:560px; margin-top:12px;">Questions about our programs, partnership opportunities, or how to get involved — reach out any time.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="wrap contact-grid">
+      <div>
+        <div class="contact-info-card">
+          <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></div>
+          <div><div class="h4">Email</div><p class="body-sm">ayushgangwar84330@gmail.com</p></div>
+        </div>
+        <div class="contact-info-card">
+          <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div><div class="h4">Phone</div><p class="body-sm">8433016934</p></div>
+        </div>
+        <div class="contact-info-card">
+          <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><div class="h4">Location</div><p class="body-sm">Gwalior, India</p></div>
+        </div>
+      </div>
+
+      <div class="donate-card" style="max-width:none;">
+        <div class="donate-body" id="contactFormWrap">
+          <h3 class="h3" style="margin-bottom:16px;">Send Us a Message</h3>
+          <form id="contactForm" novalidate>
+            <div class="field" id="cNameField">
+              <label for="cName">Name</label>
+              <input type="text" id="cName" placeholder="Your full name">
+            </div>
+            <div class="field" id="cEmailField">
+              <label for="cEmail">Email</label>
+              <input type="email" id="cEmail" placeholder="you@example.com">
+            </div>
+            <div class="field" id="cMsgField">
+              <label for="cMsg">Message</label>
+              <textarea id="cMsg" placeholder="How can we help?"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Contact Us</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="logo" style="margin-bottom:12px;">
+          <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+          Vansar Foundation
+        </div>
+        <p class="body-sm" style="max-width:280px;">A community-driven foundation working to educate every child through access, resources, and volunteer support.</p>
+        <button class="btn btn-donate btn-sm" style="margin-top:16px;" onclick="goPage('donate')">Donate Now</button>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a onclick="goPage('home')">Home</a>
+        <a onclick="goPage('about')">About Us</a>
+        <a onclick="goPage('campaigns')">Campaigns &amp; Events</a>
+        <a onclick="goPage('contact')">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Get Involved</h4>
+        <a onclick="goPage('donate')">Donate</a>
+        <a onclick="goPage('home'); setTimeout(()=>document.getElementById('volunteer').scrollIntoView({behavior:'smooth'}),50)">Volunteer</a>
+        <a onclick="goPage('campaigns')">Current Campaigns</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <li>ayushgangwar84330@gmail.com</li>
+        <li>8433016934</li>
+        <li>Gwalior, India</li>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Vansar Foundation. All rights reserved.</span>
+      <span style="display:flex; gap:20px;"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============ CAMPAIGN DATA ============ */
+const campaigns = [
+  {title:"Back to School Initiative", cat:"Education Access", desc:"Providing school supplies, uniforms, and enrollment support so children can start the academic year ready to learn.", cta:"Join Campaign", color:"#1F6F54"},
+  {title:"Digital Learning for Every Child", cat:"Digital Literacy", desc:"Equipping classrooms and community centers with devices and digital tools to bridge the technology gap.", cta:"Learn More", color:"#1B4B66"},
+  {title:"Education Kit Drive", cat:"Learning Resources", desc:"Distributing books, stationery, and learning kits to children in underserved communities.", cta:"Join Campaign", color:"#E2A23D"},
+  {title:"Community Learning Program", cat:"Community Education", desc:"Running after-school tutoring and literacy circles led by trained volunteers and local educators.", cta:"Learn More", color:"#1F6F54"}
+];
+
+function campaignArt(color){
+  return `<svg width="100%" height="100%" viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice">
+    <rect width="300" height="190" fill="${color}" opacity="0.12"/>
+    <circle cx="70" cy="95" r="46" fill="${color}" opacity="0.85"/>
+    <rect x="140" y="60" width="120" height="14" rx="7" fill="${color}" opacity="0.5"/>
+    <rect x="140" y="86" width="90" height="10" rx="5" fill="${color}" opacity="0.35"/>
+    <rect x="140" y="106" width="70" height="10" rx="5" fill="${color}" opacity="0.25"/>
+  </svg>`;
+}
+
+function campaignCard(c){
+  return `<div class="campaign-card">
+    <div class="campaign-img">${campaignArt(c.color)}</div>
+    <div class="campaign-body">
+      <span class="campaign-cat">${c.cat}</span>
+      <div class="h4">${c.title}</div>
+      <p class="body-sm">${c.desc}</p>
+      <button class="btn btn-secondary btn-sm" style="align-self:flex-start; margin-top:8px;">${c.cta}</button>
+    </div>
+  </div>`;
+}
+
+document.getElementById('campaignGridHome').innerHTML = campaigns.slice(0,3).map(campaignCard).join('');
+document.getElementById('campaignGridFull').innerHTML = campaigns.slice(1).map(campaignCard).join('');
+
+const featured = campaigns[0];
+document.getElementById('featuredCampaignWrap').innerHTML = `
+  <div class="campaign-img">${campaignArt(featured.color)}</div>
+  <div class="campaign-body">
+    <span class="campaign-cat">Featured Campaign · ${featured.cat}</span>
+    <h2 class="h2" style="margin:8px 0 10px;">${featured.title}</h2>
+    <p class="body">${featured.desc}</p>
+    <button class="btn btn-primary" style="align-self:flex-start; margin-top:14px;">${featured.cta}</button>
+  </div>`;
+
+/* ============ NAVIGATION ============ */
+function goPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.querySelectorAll('.nav-links a, .mobile-menu a').forEach(a=>a.classList.remove('active'));
+  document.querySelectorAll(`[data-page="${name}"]`).forEach(a=>a.classList.add('active'));
+  document.getElementById('mobileMenu').classList.remove('open');
+  window.scrollTo({top:0, behavior:'instant'});
+}
+
+function toggleMobileMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+/* ============ DONATE FLOW ============ */
+let selectedAmount = 0;
+function selectAmount(btn, amt){
+  document.querySelectorAll('.amount-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  document.getElementById('customAmount').value = '';
+  selectedAmount = amt;
+  document.getElementById('donateContinue1').disabled = false;
+}
+function selectCustom(val){
+  document.querySelectorAll('.amount-btn').forEach(b=>b.classList.remove('selected'));
+  selectedAmount = parseFloat(val) || 0;
+  document.getElementById('donateContinue1').disabled = !(selectedAmount > 0);
+}
+function goDonateStep(n){
+  for(let i=1;i<=4;i++){
+    document.getElementById('donate-step-'+i).style.display = (i===n) ? 'block' : 'none';
+    const stepEl = document.getElementById('ds-'+i);
+    stepEl.classList.remove('active','done');
+    if(i < n) stepEl.classList.add('done');
+    if(i === n) stepEl.classList.add('active');
+  }
+  if(n===3 || n===4){
+    const label = '₹' + selectedAmount.toLocaleString('en-IN');
+    document.getElementById('donateAmountLabel').textContent = label;
+    document.getElementById('finalAmountLabel').textContent = label;
+  }
+}
+
+/* ============ VOLUNTEER FORM ============ */
+document.getElementById('volunteerForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const nameField = document.getElementById('volNameField');
+  const emailField = document.getElementById('volEmailField');
+  const name = document.getElementById('volName').value.trim();
+  const email = document.getElementById('volEmail').value.trim();
+  let valid = true;
+
+  if(name.length < 2){
+    nameField.classList.add('error'); nameField.classList.remove('success');
+    document.getElementById('volNameHint').textContent = 'Please enter your full name.';
+    valid = false;
+  } else {
+    nameField.classList.remove('error'); nameField.classList.add('success');
+    document.getElementById('volNameHint').textContent = 'Looks good.';
+  }
+
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  if(!emailOk){
+    emailField.classList.add('error'); emailField.classList.remove('success');
+    document.getElementById('volEmailHint').textContent = 'Please enter a valid email address.';
+    valid = false;
+  } else {
+    emailField.classList.remove('error'); emailField.classList.add('success');
+    document.getElementById('volEmailHint').textContent = 'Looks good.';
+  }
+
+  if(valid){
+    document.getElementById('volunteerFormWrap').innerHTML = `
+      <div class="success-box">
+        <div class="success-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <h3 class="h3">You're In, ${name.split(' ')[0]}!</h3>
+        <p class="body" style="margin-top:8px;">Thank you for joining Vansar Foundation as a volunteer. We'll reach out at ${email} with next steps.</p>
+      </div>`;
+  }
+});
+
+/* ============ CONTACT FORM ============ */
+document.getElementById('contactForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const nameField = document.getElementById('cNameField');
+  const emailField = document.getElementById('cEmailField');
+  const msgField = document.getElementById('cMsgField');
+  const name = document.getElementById('cName').value.trim();
+  const email = document.getElementById('cEmail').value.trim();
+  const msg = document.getElementById('cMsg').value.trim();
+  let valid = true;
+
+  [nameField, emailField, msgField].forEach(f=>{f.classList.remove('error');});
+
+  if(name.length < 2){ nameField.classList.add('error'); valid=false; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ emailField.classList.add('error'); valid=false; }
+  if(msg.length < 5){ msgField.classList.add('error'); valid=false; }
+
+  if(valid){
+    document.getElementById('contactFormWrap').innerHTML = `
+      <div class="success-box">
+        <div class="success-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <h3 class="h3">Message Sent</h3>
+        <p class="body" style="margin-top:8px;">Thanks for reaching out, ${name.split(' ')[0]}. We'll respond to ${email} shortly.</p>
+      </div>`;
+  }
+});
+</script>
+</body>
+</html>
